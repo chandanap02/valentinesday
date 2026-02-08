@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffc3a0, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    padding: 45px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    color: white;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.05rem;
+}
+
+.buttons {
+    margin-top: 25px;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: white;
+    color: #ff4d6d;
+    margin-right: 10px;
+}
+
+.yes:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+.no {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 1.5s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%,100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Will you be my Valentine? 💌</h1>
+    <p>You make my world brighter every day ✨</p>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+    </div>
+
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+let messages = [
+    "Are you sure? 🥺",
+    "That hurts a little 💔",
+    "Pleaseee think again 😭",
+    "Okay… NO is not an option 😌",
+    "Just say YES already 😏"
+];
+let index = 0;
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 70 + "%";
+    btn.style.top = Math.random() * 70 + "%";
+
+    document.getElementById("msg").innerHTML =
+        messages[Math.min(index++, messages.length - 1)];
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div class="card">
+            <h1>YAYYY 💕🥰</h1>
+            <p>You just made my heart so happy 💖</p>
+            <p>Happy Valentine’s Day, my love 😘</p>
+        </div>
+    `;
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 250);
+
+// Sparkles
+function createSparkle() {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1500);
+}
+setInterval(createSparkle, 400);
+</script>
+
+</body>
+</html>
